@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>عيد ميلاد مروى 🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+      overflow: hidden;
+      min-height: 100vh;
+    }
+    h1 {
+      font-size: 3em;
+      color: #fff;
+      margin-top: 50px;
+      animation: glow 2s infinite alternate;
+    }
+    p {
+      font-size: 1.3em;
+      color: #fff;
+      max-width: 800px;
+      margin: 20px auto;
+      line-height: 2;
+      white-space: pre-line;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff6b6b, 0 0 20px #ffc3a0; }
+      to { text-shadow: 0 0 20px #ff6b6b, 0 0 40px #ffc3a0; }
+    }
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      border-radius: 50% 50% 50% 50%;
+      animation: float 8s infinite ease-in;
+      opacity: 0.9;
+    }
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0); }
+      100% { transform: translateY(-120vh) rotate(360deg); }
+    }
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 25px;
+      background: #fff;
+      color: #d6336c;
+      cursor: pointer;
+      margin-top: 30px;
+      box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+    button:hover { transform: scale(1.1); }
+    canvas#confetti { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; }
+  </style>
+</head>
+<body>
+  <h1>🎂 عيد ميلاد سعيد يا مروى 🎂</h1>
+  <p>
+صديقتي العزيزة **مروى**،  
+في هذا اليوم المميز، يوم ميلادك السعيد، أحب أن أهنئك من كل قلبي، وأتمنى لك عامًا جديدًا مليئًا بالتفاؤل والنجاحات والسعادة. وجودك كصديقة في حياتي شيء أعتز به كثيرًا، فأنتِ إنسانة طيبة القلب، نقية الروح، تستحقين كل الخير والفرح.  
+
+عيد ميلادك ليس مجرد يوم عادي، بل هو مناسبة نتذكر فيها كل اللحظات الجميلة التي عشناها معًا، وكل الأوقات التي جمعتنا بالابتسامة والمرح.  
+
+أدعو الله أن يحقق لك كل ما تتمنين، وأن يرزقك الصحة والعافية، وأن تبقي دائمًا محاطة بالحب الحقيقي والناس الذين يقدرونك.  
+
+كل عام وأنتِ بألف خير يا مروى 🌸، وكل عام وأنتِ صديقتي التي أفخر بها، وأتمنى أن يكون هذا العام أفضل من كل الأعوام السابقة، مليئًا بالإنجازات والفرص الجديدة، والسعادة التي لا تنتهي.  
+
+🎂 عيد ميلاد سعيد 🎂
+  </p>
+
+  <button onclick="playMusic()">تشغيل موسيقى 🎶</button>
+  <audio id="song" src="happy-birthday.mp3"></audio>
+
+  <canvas id="confetti"></canvas>
+
+  <script>
+    // بالونات وردية وزهرية
+    for (let i = 0; i < 30; i++) {
+      let balloon = document.createElement("div");
+      balloon.className = "balloon";
+      balloon.style.left = Math.random() * 100 + "vw";
+      balloon.style.background = `hsl(${Math.random() * 50 + 330}, 70%, 70%)`;
+      balloon.style.animationDuration = (5 + Math.random() * 5) + "s";
+      balloon.style.width = (40 + Math.random() * 30) + "px";
+      balloon.style.height = (60 + Math.random() * 40) + "px";
+      document.body.appendChild(balloon);
+    }
+
+    // تشغيل الموسيقى
+    function playMusic() {
+      document.getElementById("song").play();
+    }
+
+    // تأثير الكونفيتي
+    const confettiCanvas = document.getElementById('confetti');
+    const ctx = confettiCanvas.getContext('2d');
+    confettiCanvas.width = window.innerWidth;
+    confettiCanvas.height = window.innerHeight;
+
+    const confettiParticles = [];
+    const colors = ['#ff6b6b','#ffc3a0','#ff9ff3','#f368e0','#ffafbd'];
+
+    function createConfetti() {
+      for(let i=0;i<150;i++){
+        confettiParticles.push({
+          x: Math.random()*confettiCanvas.width,
+          y: Math.random()*confettiCanvas.height - confettiCanvas.height,
+          r: Math.random()*6+4,
+          d: Math.random()*150+50,
+          color: colors[Math.floor(Math.random()*colors.length)],
+          tilt: Math.random()*10-10,
+          tiltAngleIncrement: Math.random()*0.07+0.05
+        });
+      }
+    }
+
+    function drawConfetti() {
+      ctx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);
+      confettiParticles.forEach(p=>{
+        ctx.beginPath();
+        ctx.lineWidth = p.r;
+        ctx.strokeStyle = p.color;
+        ctx.moveTo(p.x + p.tilt + p.r/2, p.y);
+        ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r/2);
+        ctx.stroke();
+      });
+      updateConfetti();
+    }
+
+    function updateConfetti() {
+      confettiParticles.forEach(p=>{
+        p.tiltAngle += p.tiltAngleIncrement;
+        p.y += (Math.cos(p.d)+3+p.r/2)/2;
+        p.tilt = Math.sin(p.tiltAngle)*15;
+
+        if(p.y > confettiCanvas.height){
+          p.x = Math.random()*confettiCanvas.width;
+          p.y = -20;
+        }
+      });
+      requestAnimationFrame(drawConfetti);
+    }
+
+    createConfetti();
+    drawConfetti();
+
+    window.addEventListener('resize', ()=>{
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
